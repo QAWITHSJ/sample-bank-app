@@ -12,7 +12,7 @@ test('customer and account CRUD flows work', async ({ page }) => {
 
   await expect(page.getByText('Customer registered successfully')).toBeVisible();
 
-  await page.getByLabel('Customer').selectOption({ label: 'Asha Rao' });
+  await page.getByRole('combobox', { name: 'Customer' }).selectOption({ label: 'Asha Rao' });
   await page.getByPlaceholder('SB-1001').fill('SB-1001');
   await page.getByRole('button', { name: 'Create account' }).click();
 
