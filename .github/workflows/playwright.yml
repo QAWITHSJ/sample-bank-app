@@ -10,6 +10,9 @@ on:
 jobs:
   playwright:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
 
     steps:
       - name: Checkout code
