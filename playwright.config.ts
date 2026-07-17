@@ -9,10 +9,12 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'npm run dev',
+    command: 'node scripts/dev-server.mjs',
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 300000,
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
   projects: [
     {
