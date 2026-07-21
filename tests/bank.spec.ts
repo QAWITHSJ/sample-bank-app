@@ -13,9 +13,9 @@ test('customer and account CRUD flows work', async ({ page }) => {
   await expect(page.getByText('Customer registered successfully')).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Customer' }).selectOption({ label: 'Asha Rao' });
-  await page.getByPlaceholder('SB-1001').fill('SB-1001');
+  await page.getByPlaceholder('SB-1001').first().fill('SB-1001');
   await page.getByRole('button', { name: 'Create account' }).click();
 
   await expect(page.getByText('Account created successfully')).toBeVisible();
-  await expect(page.getByText('SB-1001')).toBeVisible();
+  await expect(page.getByText('SB-1001').first()).toBeVisible();
 });
